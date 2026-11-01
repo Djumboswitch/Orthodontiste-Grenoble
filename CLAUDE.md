@@ -1,5 +1,10 @@
 # Website
 
+> **Reprise après changement de compte Claude** : lire
+> `../site-fichiers-internes/REPRISE.md` et recréer la mémoire depuis
+> `../site-fichiers-internes/memoire-claude/` (hors dépôt, comme les docs internes).
+
+
 Dépôt de code rattaché au chantier **Cabinet - Site web** sur Claude.ai.
 
 ## Architecture globale
