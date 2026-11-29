@@ -1002,3 +1002,20 @@ footer::after {
     .treat-tile { min-height: 300px; padding: 1.8rem 1.2rem; }
     .treat-tile h3 { font-size: 1.45rem; }
 }
+
+/* ═══ Mobile : zones tactiles ≥ 48 px et textes ≥ 13 px (audit 29/11/2026) ═══ */
+@media (max-width: 768px) {
+    /* Zone d'appui élargie sans changer l'apparence */
+    .hamburger::before { content: ''; position: absolute; inset: -12px -8px; }
+    .nav-flags-mobile .nav-lang-btn { position: relative; overflow: visible; }
+    .nav-flags-mobile .nav-lang-btn img { border-radius: 2px; }
+    .nav-flags-mobile .nav-lang-btn::after { content: ''; position: absolute; inset: -12px -9px; }
+    /* Liens du bas de page : plus grands et plus espacés */
+    .footer-bottom { font-size: 0.9rem; line-height: 2.4; }
+    .footer-bottom a { display: inline-block; padding: 0.35rem 0.2rem; line-height: 1.6; }
+    /* Petits textes relevés */
+    .treatment-tag { font-size: 0.8rem; }
+    .form-note, .form-file-info { font-size: 0.88rem; }
+    .eng-card-body p, .access-text p, .credentials, .eng-sources li, .team-desc { font-size: 0.9rem; }
+    .parcours-step p, .parcours-step:hover p { font-size: 0.9rem; }
+}

@@ -17,8 +17,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261010a">
+    <link rel="preload" href="fonts/Kiro-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="style.css?v=20261129a">
     <style>
         .access-section { max-width: 820px; margin: 0 auto; padding: 4rem 2rem 5rem; }
         .access-section h2 { font-size: 2rem; margin-top: 2.5rem; margin-bottom: 1rem; }
@@ -349,9 +353,21 @@
     <script>
         function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: 'fr', includedLanguages: 'en,es', autoDisplay: false }, 'google_translate_element'); }
         function getCurrentLang() { var match = document.cookie.match(/googtrans=\/fr\/([^;]+)/); return match ? match[1] : 'fr'; }
-        function setLanguage(lang) { var current = getCurrentLang(); if (lang === current) { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'; (function(h){var p=h.split('.');for(var i=0;i<p.length-1;i++){var d=p.slice(i).join('.');document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain='+d+';';document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.'+d+';';}})(window.location.hostname); window.location.reload(true); return; } if (lang === 'fr') { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'; (function(h){var p=h.split('.');for(var i=0;i<p.length-1;i++){var d=p.slice(i).join('.');document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain='+d+';';document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.'+d+';';}})(window.location.hostname); window.location.reload(true); return; } var select = document.querySelector('.goog-te-combo'); if (!select) { setTimeout(function() { setLanguage(lang); }, 400); return; } select.value = lang; select.dispatchEvent(new Event('change')); }
+        function setLanguage(lang) { var current = getCurrentLang(); if (lang === current) { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'; (function(h){var p=h.split('.');for(var i=0;i<p.length-1;i++){var d=p.slice(i).join('.');document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain='+d+';';document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.'+d+';';}})(window.location.hostname); window.location.reload(true); return; } if (lang === 'fr') { document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;'; (function(h){var p=h.split('.');for(var i=0;i<p.length-1;i++){var d=p.slice(i).join('.');document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain='+d+';';document.cookie='googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.'+d+';';}})(window.location.hostname); window.location.reload(true); return; } var select = document.querySelector('.goog-te-combo'); if (!select && !window.__gtLoading) { document.cookie = 'googtrans=/fr/' + lang + '; path=/'; window.location.reload(); return; }
+            if (!select) { setTimeout(function() { setLanguage(lang); }, 400); return; } select.value = lang; select.dispatchEvent(new Event('change')); }
     </script>
-    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+        // Google Traduction chargé à la demande (clic sur un drapeau ou page déjà traduite)
+        function loadGoogleTranslate() {
+            if (window.__gtLoading) return;
+            window.__gtLoading = true;
+            var s = document.createElement('script');
+            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            s.async = true;
+            document.body.appendChild(s);
+        }
+        if (getCurrentLang() !== 'fr') loadGoogleTranslate();
+    </script>
 <!-- Bandeau Cookies -->
 <div id="cookieBanner" class="cookie-banner">
     <p>Ce site utilise des cookies nécessaires à son fonctionnement (reCAPTCHA, traduction). En poursuivant votre navigation, vous acceptez leur utilisation. <a href="mentions-legales.html">En savoir plus</a></p>

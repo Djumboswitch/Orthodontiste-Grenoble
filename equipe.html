@@ -13,8 +13,12 @@
     <meta property="og:url" content="https://www.preve-orthodontiste-grenoble.fr/equipe.html">
     <meta property="og:site_name" content="Cabinet d'Orthodontie des Docteurs PRÉVÉ">
     <meta property="og:locale" content="fr_FR">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261010a">
+    <link rel="preload" href="fonts/Kiro-Light.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="style.css?v=20261129a">
     <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
@@ -290,6 +294,7 @@
                 return;
             }
             var select = document.querySelector('.goog-te-combo');
+            if (!select && !window.__gtLoading) { document.cookie = 'googtrans=/fr/' + lang + '; path=/'; window.location.reload(); return; }
             if (!select) {
                 setTimeout(function() { setLanguage(lang); }, 400);
                 return;
@@ -298,7 +303,18 @@
             select.dispatchEvent(new Event('change'));
         }
     </script>
-    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script>
+        // Google Traduction chargé à la demande (clic sur un drapeau ou page déjà traduite)
+        function loadGoogleTranslate() {
+            if (window.__gtLoading) return;
+            window.__gtLoading = true;
+            var s = document.createElement('script');
+            s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+            s.async = true;
+            document.body.appendChild(s);
+        }
+        if (getCurrentLang() !== 'fr') loadGoogleTranslate();
+    </script>
 <!-- Bandeau Cookies -->
 <div id="cookieBanner" class="cookie-banner">
     <p>Ce site utilise des cookies nécessaires à son fonctionnement (reCAPTCHA, traduction). En poursuivant votre navigation, vous acceptez leur utilisation. <a href="mentions-legales.html">En savoir plus</a></p>
