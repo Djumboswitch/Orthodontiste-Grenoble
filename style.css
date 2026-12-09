@@ -330,6 +330,17 @@ section.alt-bg { background-color: #F5F2ED; }
 .form-radio-group { display: flex; gap: 1.5rem; align-items: center; padding-top: 0.3rem; }
 .form-radio-group label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; font-weight: 400; color: var(--text-dark); cursor: pointer; }
 .form-radio-group input[type="radio"] { width: 18px; height: 18px; accent-color: var(--medium-green); cursor: pointer; }
+.contact-form [hidden] { display: none !important; }
+.form-radio-group { flex-wrap: wrap; row-gap: 0.6rem; }
+.form-help { font-size: 0.9rem; line-height: 1.55; color: var(--dark-green); background: rgba(45, 106, 47, 0.07); border-left: 3px solid var(--medium-green); border-radius: 8px; padding: 0.75rem 1rem; margin-top: 0.4rem; }
+.form-link-btn { align-self: flex-start; min-height: 44px; padding: 0.4rem 0; background: none; border: none; font-family: 'Kiro', 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600; color: var(--medium-green); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.form-link-btn:hover, .form-link-btn:focus-visible { color: var(--dark-green); }
+#fichierList { display: flex; flex-direction: column; gap: 0.6rem; }
+.form-check-group { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.form-check-group label { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1rem; font-size: 0.95rem; font-weight: 400; color: var(--text-dark); background: #FAFAF8; border: 1.5px solid var(--border-light); border-radius: 999px; cursor: pointer; transition: all 0.25s ease; }
+.form-check-group label:has(input:checked) { border-color: var(--medium-green); background: rgba(45, 106, 47, 0.08); color: var(--dark-green); font-weight: 600; }
+.form-check-group input[type="checkbox"] { width: 18px; height: 18px; padding: 0; accent-color: var(--medium-green); cursor: pointer; flex-shrink: 0; }
+.form-group select { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 2.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232D6A2F' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1.1rem center; }
 .form-file-wrapper { position: relative; }
 .form-file-wrapper input[type="file"] { font-size: 0.88rem; padding: 0.7rem 1rem; cursor: pointer; }
 .form-file-info { font-size: 0.8rem; color: var(--text-light); margin-top: 0.3rem; }
