@@ -463,7 +463,6 @@
                         <div class="form-radio-group" role="radiogroup" aria-labelledby="praticienLabel">
                             <label><input type="radio" name="praticien" value="Dr Marie-Hélène Prévé"> Dr Marie-Hélène Prévé</label>
                             <label><input type="radio" name="praticien" value="Dr Simon Prévé"> Dr Simon Prévé</label>
-                            <label><input type="radio" name="praticien" value="Je ne sais pas"> Je ne sais pas</label>
                         </div>
                     </div>
 
@@ -838,7 +837,7 @@
             const deja = checkedValue('deja_patient');
             if (!deja) return fail(tiers ? 'Veuillez indiquer si le patient est déjà suivi au cabinet.' : 'Veuillez indiquer si vous êtes déjà patient(e).', form.querySelector('input[name="deja_patient"]'));
             const praticien = deja === 'oui' ? checkedValue('praticien') : '';
-            if (deja === 'oui' && !praticien) return fail('Veuillez indiquer le praticien qui suit le patient (ou « Je ne sais pas »).', form.querySelector('input[name="praticien"]'));
+            if (deja === 'oui' && !praticien) return fail('Veuillez indiquer le praticien qui suit le patient.', form.querySelector('input[name="praticien"]'));
 
             if (!filled('telephone', 'votre téléphone') || !filled('email', 'votre email')) return;
             const email = $('email').value.trim();
@@ -893,19 +892,20 @@
             // (les lignes sans valeur ne sont pas créées : aucun champ vide dans le mail)
             const patientNom = $('nom').value.trim().toUpperCase();
             const patientPrenom = $('prenom').value.trim();
+            // Intitulés en un seul mot : FormSubmit remplace les espaces par des tirets bas
             const lignes = [
                 ['Motif', motif],
                 ['Précision', detail],
-                ['Nom du patient', patientNom],
-                ['Prénom du patient', patientPrenom],
-                ['Date de naissance', frDate(naissance)],
+                ['Nom', patientNom],
+                ['Prénom', patientPrenom],
+                ['Naissance', frDate(naissance)],
                 ['Praticien', praticien],
                 ['Demandeur', tiers
                     ? $('demandeur-prenom').value.trim() + ' ' + $('demandeur-nom').value.trim().toUpperCase() + (pour === 'Mon enfant' ? ' (parent du patient)' : ' (écrit pour une autre personne)')
                     : 'Le patient lui-même'],
                 ['Téléphone', $('telephone').value.trim()],
                 ['email', email],   // nom imposé par FormSubmit (adresse de réponse + accusé de réception)
-                ['Date du rendez-vous concerné', frDate(rdvDate)],
+                ['Rendez-vous', frDate(rdvDate)],
                 ['Disponibilités', dispo],
                 ['Message', $('message').value.trim()]
             ];
