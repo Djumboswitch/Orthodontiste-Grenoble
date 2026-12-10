@@ -399,18 +399,17 @@
                 <div class="form-heading">Formulaire de contact</div>
                 <div id="form-success" role="status" style="display:none; background:#E8F5E9; border:1.5px solid var(--medium-green); border-radius:12px; padding:1.5rem 2rem; margin-bottom:2rem; text-align:center; color:var(--dark-green);">
                     <strong style="font-size:1.1rem;">✓ Demande envoyée</strong>
-                    <p style="margin-top:0.5rem; color:var(--text-light); font-size:0.95rem;">Nous avons bien reçu votre demande et vous répondrons sous 2 jours ouvrés. En cas d'urgence, appelez le cabinet au <a href="tel:0476463805" style="color:var(--dark-green); font-weight:700;">04 76 46 38 05</a>.<br>Cabinet d'orthodontie des Drs Prévé.</p>
+                    <p style="margin-top:0.5rem; color:var(--text-light); font-size:0.95rem;">Nous avons bien reçu votre demande et vous répondrons dans les plus brefs délais. En cas d'urgence, appelez le cabinet au <a href="tel:0476463805" style="color:var(--dark-green); font-weight:700;">04 76 46 38 05</a>.<br>Cabinet d'orthodontie des Drs Prévé.</p>
                 </div>
                 <form class="contact-form" id="contactForm"
                       action="https://formsubmit.co/contact@orthopreve.com"
                       method="POST"
-                      enctype="multipart/form-data"
                       novalidate>
                     <!-- Objet du mail : réécrit à l'envoi avec le motif + le nom (voir script) -->
                     <input type="hidden" name="_subject" id="formSubject" value="Nouveau message — Cabinet Orthodontie Prévé">
                     <input type="hidden" name="_template" value="table">
                     <!-- reCAPTCHA de FormSubmit laissé actif (pas de _captcha=false) : condition pour que l'accusé de réception parte -->
-                    <input type="hidden" name="_autoresponse" value="Nous avons bien reçu votre demande et vous répondrons sous 2 jours ouvrés. En cas d'urgence, appelez le cabinet au 04 76 46 38 05. Cabinet d'orthodontie des Drs Prévé.">
+                    <input type="hidden" name="_autoresponse" value="Nous avons bien reçu votre demande et vous répondrons dans les plus brefs délais. En cas d'urgence, appelez le cabinet au 04 76 46 38 05. Cabinet d'orthodontie des Drs Prévé.">
                     <input type="hidden" name="_next" id="formNext" value="">
                     <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
                     <!-- « Répondre » dans la messagerie part vers l'e-mail saisi (rempli à l'envoi) -->
@@ -437,10 +436,6 @@
                             <input type="text" id="prenom" autocomplete="off">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label for="naissance"><span id="naissanceLabel">Date de naissance</span> <span class="required">*</span></label>
-                        <input type="date" id="naissance" min="1900-01-01">
-                    </div>
                     <div class="form-row" id="demandeurGroup" hidden>
                         <div class="form-group">
                             <label for="demandeur-nom">Votre nom <span class="required">*</span></label>
@@ -456,13 +451,6 @@
                         <div class="form-radio-group" role="radiogroup" aria-labelledby="dejaLabel">
                             <label><input type="radio" name="deja_patient" value="oui"> Oui</label>
                             <label><input type="radio" name="deja_patient" value="non"> Non</label>
-                        </div>
-                    </div>
-                    <div class="form-group" id="praticienGroup" hidden>
-                        <label id="praticienLabel"><span id="praticienLabelText">Praticien qui vous suit</span> <span class="required">*</span></label>
-                        <div class="form-radio-group" role="radiogroup" aria-labelledby="praticienLabel">
-                            <label><input type="radio" name="praticien" value="Dr Marie-Hélène Prévé"> Dr Marie-Hélène Prévé</label>
-                            <label><input type="radio" name="praticien" value="Dr Simon Prévé"> Dr Simon Prévé</label>
                         </div>
                     </div>
 
@@ -488,46 +476,15 @@
                         <select id="motif">
                             <option value="" selected disabled>Choisissez un motif…</option>
                             <option value="Premier rendez-vous" data-rdv="1">Premier rendez-vous / bilan orthodontique</option>
-                            <option value="Transfert de traitement" data-rdv="1">Poursuivre un traitement commencé ailleurs (transfert)</option>
-                            <option value="Prise ou modification de rendez-vous" data-rdv="1">Prendre ou déplacer un rendez-vous</option>
-                            <option value="Annulation de rendez-vous">Annuler un rendez-vous</option>
-                            <option value="Urgence" data-rdv="1">Urgence (appareil cassé, gêne, douleur)</option>
-                            <option value="Question sur un traitement">Question sur un traitement</option>
-                            <option value="Devis, règlement ou document">Devis, règlement ou document administratif</option>
+                            <option value="Rendez-vous" data-rdv="1">Prendre, déplacer ou annuler un rendez-vous</option>
+                            <option value="Urgence">Urgence : fil de contention ou appareil cassé, gêne</option>
+                            <option value="Question, devis ou document">Question, devis ou document</option>
                             <option value="Autre demande">Autre demande</option>
                         </select>
-                        <p class="form-help" data-motifs="Transfert de traitement" hidden>Merci de joindre ou de préparer votre dossier : photos, radiographies et fiche de transfert de votre orthodontiste actuel.</p>
-                    </div>
-                    <div class="form-group" data-motifs="Urgence" hidden>
-                        <label for="type-urgence">Nature de l'urgence <span class="required">*</span></label>
-                        <select id="type-urgence">
-                            <option value="" selected disabled>Précisez…</option>
-                            <option>Fil de contention décollé ou cassé</option>
-                            <option>Bague ou attache décollée</option>
-                            <option>Fil qui pique ou blesse</option>
-                            <option>Appareil ou gouttière cassé ou perdu</option>
-                            <option>Douleur</option>
-                            <option>Autre</option>
-                        </select>
-                    </div>
-                    <div class="form-group" data-motifs="Devis, règlement ou document" hidden>
-                        <label for="document-demande">Document ou sujet concerné <span class="required">*</span></label>
-                        <select id="document-demande">
-                            <option value="" selected disabled>Précisez…</option>
-                            <option>Facture acquittée</option>
-                            <option>Échéancier</option>
-                            <option>RIB pour un virement</option>
-                            <option>Attestation</option>
-                            <option>Devis</option>
-                            <option>Autre</option>
-                        </select>
-                    </div>
-                    <div class="form-group" data-motifs="Prise ou modification de rendez-vous|Annulation de rendez-vous" hidden>
-                        <label for="rdv-date">Date du rendez-vous concerné <span class="required" id="rdvRequired" hidden>*</span><span id="rdvOptional" style="font-weight:400; color:var(--text-light);"> (si vous en avez déjà un)</span></label>
-                        <input type="date" id="rdv-date">
+                        <p class="form-help" data-motifs="Premier rendez-vous" hidden>Doctolib vous demande un code de validation ? Envoyez-nous ce formulaire : nous vous le transmettons par e-mail.</p>
                     </div>
                     <div class="form-group" id="dispoGroup" data-rdv-only hidden>
-                        <label id="dispoLabel">Vos disponibilités pour un rendez-vous <span class="required">*</span></label>
+                        <label id="dispoLabel">Vos disponibilités pour un rendez-vous <span class="required" id="dispoRequired">*</span><span id="dispoOptional" style="font-weight:400; color:var(--text-light);" hidden> (sauf annulation)</span></label>
                         <p class="form-file-info" style="margin-top:0;">Cochez les jours et moments qui vous conviennent : nous vous proposerons directement un créneau.</p>
                         <div class="form-check-group" role="group" aria-labelledby="dispoLabel">
                             <label><input type="checkbox" class="dispo-jour" value="lundi"> Lundi</label>
@@ -547,18 +504,6 @@
                         <label for="message">Message <span class="required">*</span></label>
                         <textarea id="message" placeholder="Décrivez votre demande..." maxlength="1000" aria-describedby="messageCount"></textarea>
                         <p class="form-file-info" id="messageCount" aria-live="polite">0 / 1 000 caractères</p>
-                    </div>
-                    <div class="form-group" id="fichierToggleGroup" hidden>
-                        <button type="button" class="form-link-btn" id="fichierToggle">＋ Joindre un fichier (facultatif)</button>
-                    </div>
-                    <div class="form-group" id="fichierGroup" hidden>
-                        <label for="fichier-1">Pièce jointe <span style="font-weight:400; color:var(--text-light);">(facultatif)</span></label>
-                        <p class="form-file-info" id="fichierHint" style="margin-top:0;"></p>
-                        <div id="fichierList">
-                            <input type="file" id="fichier-1" name="piece_jointe_1" class="fichier-input" accept="image/*,application/pdf,.pdf" aria-describedby="fichierInfo">
-                        </div>
-                        <button type="button" class="form-link-btn" id="fichierAdd">＋ Ajouter un autre fichier</button>
-                        <p class="form-file-info" id="fichierInfo">Photos (JPEG, PNG, HEIC) ou PDF — 3 fichiers et 10 Mo au total maximum.</p>
                     </div>
                     <div class="form-group" style="display:flex; justify-content:center; margin: 1rem 0;">
                         <div class="g-recaptcha" data-sitekey="6LcZoJMsAAAAADD4qSy0KklXejbpJaNYPW3_K6Pk"></div>
@@ -723,19 +668,13 @@
 
         // Libellé court de chaque motif pour l'objet du mail (« Urgence » sert à une règle de messagerie : ne pas le modifier)
         const MOTIF_COURT = {
-            'Premier rendez-vous': 'Premier rendez-vous',
-            'Transfert de traitement': 'Transfert',
-            'Prise ou modification de rendez-vous': 'Rendez-vous',
-            'Annulation de rendez-vous': 'Annulation',
+            'Premier rendez-vous': 'Premier rendez-vous',   // sert aussi à la règle « importance haute » d'Outlook : ne pas le modifier
+            'Rendez-vous': 'Rendez-vous',
             'Urgence': 'Urgence',
-            'Question sur un traitement': 'Question traitement',
-            'Devis, règlement ou document': 'Administratif',
+            'Question, devis ou document': 'Question',
             'Autre demande': 'Autre'
         };
-        const FICHIER_MOTIFS = ['Urgence', 'Transfert de traitement'];   // pièce jointe affichée d'emblée
-        const MAX_FICHIERS = 3;
-        const MAX_TOTAL_MO = 10;                                         // limite FormSubmit : 10 Mo pour l'ensemble des fichiers
-        let fichierOuvert = false;
+        const DISPO_FACULTATIVE = ['Rendez-vous'];   // ce motif couvre aussi l'annulation
 
         function setVisible(el, on) {
             el.hidden = !on;
@@ -745,8 +684,6 @@
             const opt = $('motif').selectedOptions[0];
             return !!(opt && opt.dataset.rdv);
         }
-        const fichiers = () => Array.from(form.querySelectorAll('.fichier-input')).filter(i => !i.disabled && i.files[0]).map(i => i.files[0]);
-
         function syncForm() {
             const pour = checkedValue('demande_pour');
             const tiers = !!pour && pour !== 'Moi-même';
@@ -755,48 +692,18 @@
             // Libellés : le patient n'est pas forcément la personne qui écrit
             $('nomLabel').textContent = tiers ? 'Nom du patient' : 'Nom';
             $('prenomLabel').textContent = tiers ? 'Prénom du patient' : 'Prénom';
-            $('naissanceLabel').textContent = tiers ? 'Date de naissance du patient' : 'Date de naissance';
             $('dejaLabelText').textContent = tiers ? 'Le patient est-il déjà suivi au cabinet ?' : 'Êtes-vous déjà patient(e) du cabinet ?';
-            $('praticienLabelText').textContent = tiers ? 'Praticien qui suit le patient' : 'Praticien qui vous suit';
 
             setVisible($('demandeurGroup'), tiers);
-            setVisible($('praticienGroup'), checkedValue('deja_patient') === 'oui');
             form.querySelectorAll('[data-motifs]').forEach(el => {
                 setVisible(el, el.dataset.motifs.split('|').indexOf(motif) !== -1);
             });
             setVisible($('dispoGroup'), motifNeedsDispo());
 
-            const annulation = motif === 'Annulation de rendez-vous';
-            $('rdvRequired').hidden = !annulation;
-            $('rdvOptional').hidden = annulation;
-
-            // Pièce jointe : affichée d'emblée pour urgence et transfert, sur demande pour les autres motifs
-            const fichierVisible = FICHIER_MOTIFS.indexOf(motif) !== -1 || fichierOuvert;
-            setVisible($('fichierGroup'), fichierVisible);
-            setVisible($('fichierToggleGroup'), !fichierVisible);
-            $('fichierHint').textContent =
-                motif === 'Urgence' ? 'Une photo de l\'appareil ou de la zone concernée nous aide à préparer votre venue.' :
-                motif === 'Transfert de traitement' ? 'Fiche de transfert, photos ou radiographies, si vous les avez déjà.' : '';
-            $('fichierHint').hidden = !$('fichierHint').textContent;
-            $('fichierAdd').hidden = form.querySelectorAll('.fichier-input').length >= MAX_FICHIERS;
+            const dispoFac = DISPO_FACULTATIVE.indexOf(motif) !== -1;
+            $('dispoRequired').hidden = dispoFac;
+            $('dispoOptional').hidden = !dispoFac;
         }
-        $('fichierToggle').addEventListener('click', function() {
-            fichierOuvert = true;
-            syncForm();
-            $('fichier-1').focus();
-        });
-        $('fichierAdd').addEventListener('click', function() {
-            const n = form.querySelectorAll('.fichier-input').length + 1;
-            if (n > MAX_FICHIERS) return;
-            const input = $('fichier-1').cloneNode(false);
-            input.id = 'fichier-' + n;
-            input.name = 'piece_jointe_' + n;
-            input.value = '';
-            input.setAttribute('aria-label', 'Pièce jointe ' + n);
-            $('fichierList').appendChild(input);
-            syncForm();
-            input.focus();
-        });
         $('message').addEventListener('input', function() {
             $('messageCount').textContent = this.value.length.toLocaleString('fr-FR') + ' / 1 000 caractères';
         });
@@ -808,10 +715,7 @@
             }
             syncForm();
         });
-        $('naissance').max = new Date().toISOString().slice(0, 10);
         syncForm();
-
-        const frDate = iso => iso ? iso.split('-').reverse().join('/') : '';
 
         // Validation du formulaire + verrou anti-double-clic
         let isSubmitting = false;
@@ -829,15 +733,10 @@
             if (!pour) return fail('Veuillez indiquer pour qui vous écrivez.', form.querySelector('input[name="demande_pour"]'));
             if (!filled('nom', tiers ? 'le nom du patient' : 'votre nom')) return;
             if (!filled('prenom', tiers ? 'le prénom du patient' : 'votre prénom')) return;
-            const naissance = $('naissance').value;
-            if (!naissance) return fail('Veuillez indiquer ' + (tiers ? 'la date de naissance du patient' : 'votre date de naissance') + '.', $('naissance'));
-            if (naissance > $('naissance').max || naissance < '1900-01-01') return fail('La date de naissance indiquée n\'est pas valide.', $('naissance'));
             if (tiers && (!filled('demandeur-nom', 'votre nom') || !filled('demandeur-prenom', 'votre prénom'))) return;
 
             const deja = checkedValue('deja_patient');
             if (!deja) return fail(tiers ? 'Veuillez indiquer si le patient est déjà suivi au cabinet.' : 'Veuillez indiquer si vous êtes déjà patient(e).', form.querySelector('input[name="deja_patient"]'));
-            const praticien = deja === 'oui' ? checkedValue('praticien') : '';
-            if (deja === 'oui' && !praticien) return fail('Veuillez indiquer le praticien qui suit le patient.', form.querySelector('input[name="praticien"]'));
 
             if (!filled('telephone', 'votre téléphone') || !filled('email', 'votre email')) return;
             const email = $('email').value.trim();
@@ -846,18 +745,6 @@
 
             const motif = $('motif').value;
             if (!motif) return fail('Veuillez indiquer le motif de votre demande.', $('motif'));
-            let detail = '';
-            if (motif === 'Urgence') {
-                if (!filled('type-urgence', 'la nature de l\'urgence')) return;
-                detail = $('type-urgence').value;
-            }
-            if (motif === 'Devis, règlement ou document') {
-                if (!filled('document-demande', 'le document ou sujet concerné')) return;
-                detail = $('document-demande').value;
-            }
-            const rdvDate = $('rdv-date').disabled ? '' : $('rdv-date').value;
-            if (motif === 'Annulation de rendez-vous' && !rdvDate) return fail('Veuillez indiquer la date du rendez-vous à annuler.', $('rdv-date'));
-
             // Disponibilités : jours + moments + précisions → une seule ligne dans le mail
             let dispo = '';
             if (motifNeedsDispo()) {
@@ -868,23 +755,12 @@
                 if (jours.length) dispoParts.push('Jours : ' + jours.join(', '));
                 if (moments.length) dispoParts.push('Moment : ' + moments.join(', '));
                 if (precisions) dispoParts.push('Précisions : ' + precisions);
-                if (!dispoParts.length) return fail('Veuillez indiquer vos disponibilités pour un rendez-vous.', form.querySelector('.dispo-jour'));
+                if (!dispoParts.length && DISPO_FACULTATIVE.indexOf(motif) === -1) return fail('Veuillez indiquer vos disponibilités pour un rendez-vous.', form.querySelector('.dispo-jour'));
                 dispo = dispoParts.join(' — ');
             }
 
             if (!filled('message', 'votre message')) return;
             if ($('message').value.length > 1000) return fail('Votre message dépasse 1 000 caractères. Merci de le raccourcir.', $('message'));
-
-            // Pièces jointes : photos ou PDF, 10 Mo au total (limite de FormSubmit)
-            const files = fichiers();
-            const firstFileInput = form.querySelector('.fichier-input');
-            if (files.some(f => !(/^image\//.test(f.type) || f.type === 'application/pdf' || /\.(pdf|jpe?g|png|heic|heif)$/i.test(f.name)))) {
-                return fail('Seuls les photos et les fichiers PDF peuvent être joints.', firstFileInput);
-            }
-            const totalMo = files.reduce((sum, f) => sum + f.size, 0) / (1024 * 1024);
-            if (totalMo > MAX_TOTAL_MO) {
-                return fail('Vos pièces jointes pèsent ' + totalMo.toFixed(1).replace('.', ',') + ' Mo au total : la limite est de ' + MAX_TOTAL_MO + ' Mo. Merci de réduire ou de retirer un fichier ; vous pourrez nous transmettre le reste par e-mail.', firstFileInput);
-            }
 
             if (typeof grecaptcha === 'undefined' || !grecaptcha.getResponse()) return fail('Veuillez cocher la case « Je ne suis pas un robot ».');
 
@@ -895,17 +771,13 @@
             // Intitulés en un seul mot : FormSubmit remplace les espaces par des tirets bas
             const lignes = [
                 ['Motif', motif],
-                ['Précision', detail],
                 ['Nom', patientNom],
                 ['Prénom', patientPrenom],
-                ['Naissance', frDate(naissance)],
-                ['Praticien', praticien],
                 ['Demandeur', tiers
                     ? $('demandeur-prenom').value.trim() + ' ' + $('demandeur-nom').value.trim().toUpperCase() + (pour === 'Mon enfant' ? ' (parent du patient)' : ' (écrit pour une autre personne)')
                     : 'Le patient lui-même'],
                 ['Téléphone', $('telephone').value.trim()],
                 ['email', email],   // nom imposé par FormSubmit (adresse de réponse + accusé de réception)
-                ['Rendez-vous', frDate(rdvDate)],
                 ['Disponibilités', dispo],
                 ['Message', $('message').value.trim()]
             ];
@@ -924,12 +796,11 @@
             // Objet du mail : « Motif — NOM Prénom (nouveau patient | patient) »
             $('formSubject').value = MOTIF_COURT[motif] + ' — ' + patientNom + ' ' + patientPrenom + ' (' + (deja === 'oui' ? 'patient' : 'nouveau patient') + ')';
 
-            // Les champs visibles ne sont pas envoyés tels quels : seules partent les lignes ci-dessus et les pièces jointes
+            // Les champs visibles ne sont pas envoyés tels quels : seules partent les lignes ci-dessus
             form.querySelectorAll('input, select, textarea').forEach(c => {
-                if (c.type === 'hidden' || c.type === 'file' || c.name === '_honey') return;
+                if (c.type === 'hidden' || c.name === '_honey') return;
                 c.disabled = true;
             });
-            form.querySelectorAll('.fichier-input').forEach(i => { if (!i.files[0]) i.disabled = true; });
 
             // Tout est valide : on verrouille puis on envoie
             isSubmitting = true;
